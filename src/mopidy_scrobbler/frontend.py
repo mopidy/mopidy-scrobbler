@@ -48,12 +48,11 @@ class ScrobblerFrontend(pykka.ThreadingActor, CoreListener):
     network: pylast.LastFMNetwork | pylast.LibreFMNetwork
     last_start_time: dt.datetime | None
 
-    @override
     def __init__(
         self,
         *,
         config: Config,
-        core: CoreProxy,
+        core: CoreProxy,  # noqa: ARG002
     ) -> None:
         super().__init__()
         self.config = config
@@ -130,7 +129,7 @@ class ScrobblerFrontend(pykka.ThreadingActor, CoreListener):
                 artists,
                 (track.name or ""),
                 round(self.last_start_time.timestamp()),
-                album=((track.album and track.album.name) or ""),
+                album=((track.album.name if track.album else None) or ""),
                 track_number=track.track_no,
                 duration=round(duration.total_seconds()),
                 mbid=(track.musicbrainz_id or ""),
