@@ -48,7 +48,7 @@ def frontend() -> ScrobblerFrontend:
     }
     core = mock.sentinel.core
     return ScrobblerFrontend(
-        config=config,  # pyright: ignore[reportArgumentType]
+        config=config,
         core=core,
     )
 
@@ -61,7 +61,7 @@ def test_on_start_creates_network(
 ) -> None:
     pylast_mock.md5.return_value = mock.sentinel.password_hash
     network_config = NETWORK_CONFIG[network_name]
-    frontend.config["scrobbler"]["network"] = network_name  # pyright: ignore[reportIndexIssue]
+    frontend.config["scrobbler"]["network"] = network_name
 
     frontend.on_start()
 
@@ -83,8 +83,8 @@ def test_on_start_passes_configured_proxy(
 ) -> None:
     pylast_mock.md5.return_value = mock.sentinel.password_hash
     network_config = NETWORK_CONFIG[network_name]
-    frontend.config["scrobbler"]["network"] = network_name  # pyright: ignore[reportIndexIssue]
-    frontend.config["proxy"] = {  # pyright: ignore[reportIndexIssue]
+    frontend.config["scrobbler"]["network"] = network_name
+    frontend.config["proxy"] = {
         "scheme": "https",
         "hostname": "proxy.example.com",
         "port": 8080,
