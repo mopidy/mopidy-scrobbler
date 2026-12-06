@@ -5,4 +5,4 @@ author_full_name: Stein Magnus Jodal
 dist_name: mopidy-scrobbler
 ext_name: scrobbler
 github_username: mopidy
-short_description: Mopidy extension for scrobbling played tracks to Last.fm
+short_description: Mopidy extension for scrobbling played tracks to Last.fm or Libre.fm
