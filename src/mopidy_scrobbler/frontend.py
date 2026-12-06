@@ -129,7 +129,7 @@ class ScrobblerFrontend(pykka.ThreadingActor, CoreListener):
                 artists,
                 (track.name or ""),
                 round(self.last_start_time.timestamp()),
-                album=((track.album and track.album.name) or ""),
+                album=((track.album.name if track.album else None) or ""),
                 track_number=track.track_no,
                 duration=round(duration.total_seconds()),
                 mbid=(track.musicbrainz_id or ""),
