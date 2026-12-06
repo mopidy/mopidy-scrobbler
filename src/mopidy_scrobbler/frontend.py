@@ -48,12 +48,11 @@ class ScrobblerFrontend(pykka.ThreadingActor, CoreListener):
     network: pylast.LastFMNetwork | pylast.LibreFMNetwork
     last_start_time: dt.datetime | None
 
-    @override
     def __init__(
         self,
         *,
         config: Config,
-        core: CoreProxy,
+        core: CoreProxy,  # noqa: ARG002
     ) -> None:
         super().__init__()
         self.config = config
